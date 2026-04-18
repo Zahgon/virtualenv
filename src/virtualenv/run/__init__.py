@@ -120,7 +120,7 @@ def build_parser(
 
 def build_parser_only(args: list[str] | None = None) -> VirtualEnvConfigParser:
     """Used to provide a parser for the doc generation."""
-    return build_parser(args)[0]
+    pass
 
 
 def handle_extra_commands(options: VirtualEnvOptions) -> None:

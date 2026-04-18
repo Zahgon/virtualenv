@@ -28,47 +28,38 @@ class Describe:
 
     @property
     def bin_dir(self) -> Path:
-        return self.script_dir
+        pass
 
     @property
     def script_dir(self) -> Path:
-        return self.dest / self.interpreter.install_path("scripts")
+        pass
 
     @property
     def purelib(self) -> Path:
-        return self.dest / self.interpreter.install_path("purelib")
+        pass
 
     @property
     def platlib(self) -> Path:
-        return self.dest / self.interpreter.install_path("platlib")
+        pass
 
     @property
     def libs(self) -> list[Path]:
-        return list(OrderedDict(((self.platlib, None), (self.purelib, None))).keys())
+        pass
 
     @property
     def stdlib(self) -> Path:
-        if self._stdlib is None:
-            self._stdlib = Path(self.interpreter.sysconfig_path("stdlib", config_var=self._config_vars))
-        return self._stdlib
+        pass
 
     @property
     def stdlib_platform(self) -> Path:
-        if self._stdlib_platform is None:
-            self._stdlib_platform = Path(self.interpreter.sysconfig_path("platstdlib", config_var=self._config_vars))
-        return self._stdlib_platform
+        pass
 
     @property
     def _config_vars(self) -> dict[str, Any]:
-        if self._conf_vars is None:
-            self._conf_vars = self._calc_config_vars(self.dest)
-        return self._conf_vars
+        pass
 
     def _calc_config_vars(self, to: Path) -> dict[str, Any]:
-        sys_vars = self.interpreter.sysconfig_vars
-        return {
-            k: (to if isinstance(v, str) and v.startswith(self.interpreter.prefix) else v) for k, v in sys_vars.items()
-        }
+        pass
 
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:  # noqa: ARG003
@@ -77,11 +68,11 @@ class Describe:
 
     @property
     def env_name(self) -> str:
-        return self.dest.parts[-1]
+        pass
 
     @property
     def exe(self) -> Path:
-        return self.bin_dir / f"{self.exe_stem()}{self.suffix}"
+        pass
 
     @classmethod
     def exe_stem(cls) -> str:
@@ -89,7 +80,7 @@ class Describe:
         raise NotImplementedError
 
     def script(self, name: str) -> Path:
-        return self.script_dir / f"{name}{self.suffix}"
+        pass
 
 
 class Python3Supports(Describe, ABC):

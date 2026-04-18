@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 class BatchActivator(ViaTemplateActivator):
     @classmethod
     def supports(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.os == "nt"
+        pass
 
     def templates(self) -> Iterator[str]:
         yield "activate.bat"

@@ -34,7 +34,7 @@ class Activator(ABC):
         :returns: ``True`` if supported, ``False`` otherwise
 
         """
-        return True
+        pass
 
     @classmethod  # noqa: B027
     def add_parser_arguments(cls, parser: ArgumentParser, interpreter: PythonInfo) -> None:

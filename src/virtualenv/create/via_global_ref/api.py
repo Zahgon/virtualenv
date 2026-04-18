@@ -31,11 +31,11 @@ class ViaGlobalRefMeta(CreatorMeta):
 
     @property
     def can_copy(self) -> bool:
-        return not self.copy_error
+        pass
 
     @property
     def can_symlink(self) -> bool:
-        return not self.symlink_error
+        pass
 
 
 class ViaGlobalRefApi(Creator, ABC):
@@ -129,7 +129,7 @@ class ViaGlobalRefApi(Creator, ABC):
             return text.replace('"__SCRIPT_DIR__"', repr(os.path.relpath(str(self.script_dir), str(self.purelib))))
 
     def _args(self) -> list[tuple[str, Any]]:
-        return [*super()._args(), ("global", self.enable_system_site_package)]
+        pass
 
     def set_pyenv_cfg(self) -> None:
         super().set_pyenv_cfg()

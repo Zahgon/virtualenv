@@ -33,7 +33,7 @@ class Venv(ViaGlobalRefApi):
         self._context = None
 
     def _args(self) -> list[tuple[str, Any]]:
-        return super()._args() + ([("describe", self.describe.__class__.__name__)] if self.describe else [])
+        pass
 
     @classmethod
     def can_create(cls, interpreter: PythonInfo) -> ViaGlobalRefMeta | None:

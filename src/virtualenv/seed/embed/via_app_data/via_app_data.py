@@ -61,18 +61,7 @@ class FromAppData(BaseEmbed):
             exceptions = {}
 
             def _install(name: str, wheel: Wheel) -> None:
-                try:
-                    LOGGER.debug("install %s from wheel %s via %s", name, wheel, installer_class.__name__)
-                    key = Path(installer_class.__name__) / wheel.path.stem
-                    wheel_img = self.app_data.wheel_image(creator.interpreter.version_release_str, key)
-                    installer = installer_class(wheel.path, creator, wheel_img)
-                    parent = self.app_data.lock / wheel_img.parent
-                    with parent.non_reentrant_lock_for_key(wheel_img.name):
-                        if not installer.has_image():
-                            installer.build_image()
-                    installer.install(creator.interpreter.version_info)  # ty: ignore[invalid-argument-type]
-                except Exception:  # noqa: BLE001
-                    exceptions[name] = sys.exc_info()
+                pass
 
             threads = [Thread(target=_install, args=(n, w)) for n, w in name_to_whl.items()]
             for thread in threads:
@@ -91,45 +80,7 @@ class FromAppData(BaseEmbed):
         name_to_whl, lock, fail = {}, Lock(), {}
 
         def _get(distribution: str, version: str | None) -> None:
-            for_py_version = creator.interpreter.version_release_str
-            failure, result = None, None
-            # fallback to download in case the exact version is not available
-            for download in [True] if self.download else [False, True]:
-                failure = None
-                try:
-                    result = get_wheel(
-                        distribution=distribution,
-                        version=version,
-                        for_py_version=for_py_version,
-                        search_dirs=self.extra_search_dir,
-                        download=download,
-                        app_data=self.app_data,
-                        do_periodic_update=self.periodic_update,
-                        env=self.env,
-                    )
-                    if result is not None:
-                        break
-                except Exception as exception:
-                    LOGGER.exception("fail")
-                    failure = exception
-            if failure:
-                if isinstance(failure, CalledProcessError):
-                    msg = f"failed to download {distribution}"
-                    if version is not None:
-                        msg += f" version {version}"
-                    msg += f", pip download exit code {failure.returncode}"
-                    output = failure.output + failure.stderr
-                    if output:
-                        msg += "\n"
-                        msg += output
-                else:
-                    msg = repr(failure)
-                LOGGER.error(msg)
-                with lock:
-                    fail[distribution] = version
-            else:
-                with lock:
-                    name_to_whl[distribution] = result
+            pass
 
         threads = [
             Thread(target=_get, args=(distribution, version))

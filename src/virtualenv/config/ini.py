@@ -77,7 +77,4 @@ class IniConfig:
 
     @property
     def epilog(self) -> str:
-        return (
-            f"\nconfig file {self.config_file} {self.STATE[self.has_config_file]} "
-            f"(change{'d' if self.is_env_var else ''} via env var {self.VIRTUALENV_CONFIG_FILE_ENV_VAR})"
-        )
+        pass

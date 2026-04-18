@@ -71,9 +71,7 @@ class AppDataDiskFolder(AppData):
 
     @contextmanager
     def locked(self, path: Path) -> Generator[None]:
-        path_lock = self.lock / path  # ty: ignore[unsupported-operator]
-        with path_lock:
-            yield path_lock.path
+        pass
 
     @contextmanager
     def extract(self, path: Path, to_folder: Path | None) -> Generator[Path]:
@@ -86,29 +84,21 @@ class AppDataDiskFolder(AppData):
 
     @property
     def py_info_at(self) -> ReentrantFileLock:
-        return self.lock / "py_info" / "4"  # ty: ignore[invalid-return-type]
+        pass
 
     def py_info(self, path: Path) -> PyInfoStoreDisk:
-        return PyInfoStoreDisk(self.py_info_at, path)
+        pass
 
     def py_info_clear(self) -> None:
         """clear py info."""
-        py_info_folder = self.py_info_at
-        with py_info_folder:
-            for filename in py_info_folder.path.iterdir():
-                if filename.suffix == ".json":
-                    with py_info_folder.lock_for_key(filename.stem):
-                        if filename.exists():
-                            filename.unlink()
+        pass
 
     def embed_update_log(self, distribution: str, for_py_version: str) -> EmbedDistributionUpdateStoreDisk:
         return EmbedDistributionUpdateStoreDisk(self.lock / "wheel" / for_py_version / "embed" / "3", distribution)  # ty: ignore[invalid-argument-type]
 
     @property
     def house(self) -> Path:
-        path = self.lock.path / "wheel" / "house"
-        path.mkdir(parents=True, exist_ok=True)
-        return path
+        pass
 
     def wheel_image(self, for_py_version: str, name: str) -> Path:
         return self.lock.path / "wheel" / for_py_version / "image" / "1" / name
@@ -122,7 +112,7 @@ class JSONStoreDisk(ContentStore, ABC):
 
     @property
     def file(self) -> Path:
-        return self.in_folder.path / f"{self.key}.json"
+        pass
 
     def exists(self) -> bool:
         return self.file.exists()
@@ -149,8 +139,7 @@ class JSONStoreDisk(ContentStore, ABC):
 
     @contextmanager
     def locked(self) -> Generator[None]:
-        with self.in_folder.lock_for_key(self.key):
-            yield
+        pass
 
     def write(self, content: Any) -> None:  # noqa: ANN401
         folder = self.file.parent

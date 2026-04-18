@@ -19,24 +19,11 @@ class SeederSelector(ComponentBuilder):
         super().__init__(interpreter, parser, "seeder", possible)
 
     def add_selector_arg_parse(self, name: str, choices: Sequence[str]) -> None:
-        self.parser.add_argument(
-            f"--{name}",
-            choices=choices,
-            default=self._get_default(),
-            required=False,
-            help="seed packages install method",
-        )
-        self.parser.add_argument(
-            "--no-seed",
-            "--without-pip",
-            help="do not install seed packages",
-            action="store_true",
-            dest="no_seed",
-        )
+        pass
 
     @staticmethod
     def _get_default() -> str:
-        return "app-data"
+        pass
 
     def handle_selected_arg_parse(self, options: VirtualEnvOptions) -> str:
         return super().handle_selected_arg_parse(options)

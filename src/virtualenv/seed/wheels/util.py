@@ -23,15 +23,15 @@ class Wheel:
 
     @property
     def distribution(self) -> str:
-        return self._parts[0]
+        pass
 
     @property
     def version(self) -> str:
-        return self._parts[1]
+        pass
 
     @property
     def version_tuple(self) -> tuple[int, ...]:
-        return self.as_version_tuple(self.version)
+        pass
 
     @staticmethod
     def as_version_tuple(version: str) -> tuple[int, ...]:
@@ -47,7 +47,7 @@ class Wheel:
 
     @property
     def name(self) -> str:
-        return self.path.name
+        pass
 
     def support_py(self, py_version: str) -> bool:
         name = f"{'-'.join(self.path.stem.split('-')[0:2])}.dist-info/METADATA"

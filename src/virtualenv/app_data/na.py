@@ -29,7 +29,7 @@ class AppDataDisabled(AppData):
         """Do nothing."""
 
     def py_info(self, path: Path) -> ContentStoreNA:  # noqa: ARG002
-        return ContentStoreNA()
+        pass
 
     def embed_update_log(self, distribution: str, for_py_version: str) -> ContentStoreNA:  # noqa: ARG002
         return ContentStoreNA()
@@ -40,7 +40,7 @@ class AppDataDisabled(AppData):
     @contextmanager
     def locked(self, path: Path) -> Generator[None]:  # noqa: ARG002
         """Do nothing."""
-        yield
+        pass
 
     @property
     def house(self) -> NoReturn:
@@ -69,7 +69,7 @@ class ContentStoreNA(ContentStore):
 
     @contextmanager
     def locked(self) -> Generator[None]:
-        yield
+        pass
 
 
 __all__ = [

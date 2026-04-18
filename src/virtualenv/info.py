@@ -54,7 +54,7 @@ def fs_supports_symlink() -> bool:
 
 
 def fs_path_id(path: str) -> str:
-    return path.casefold() if fs_is_case_sensitive() else path
+    pass
 
 
 __all__ = (

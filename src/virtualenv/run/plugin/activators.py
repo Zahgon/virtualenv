@@ -28,15 +28,7 @@ class ActivationSelector(ComponentBuilder):
         self.active = None
 
     def add_selector_arg_parse(self, name: str, choices: Sequence[str]) -> None:
-        self.default = ",".join(choices)
-        self.parser.add_argument(
-            f"--{name}",
-            default=self.default,
-            metavar="comma_sep_list",
-            required=False,
-            help="activators to generate - default is all supported",
-            type=self._extract_activators,
-        )
+        pass
 
     def _extract_activators(self, entered_str: str) -> list[str]:
         elements = [e.strip() for e in entered_str.split(",") if e.strip()]

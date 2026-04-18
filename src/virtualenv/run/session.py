@@ -45,27 +45,27 @@ class Session:
     @property
     def verbosity(self) -> int:
         """The verbosity of the run."""
-        return self._verbosity
+        pass
 
     @property
     def interpreter(self) -> PythonInfo:
         """Create a virtual environment based on this reference interpreter."""
-        return self._interpreter
+        pass
 
     @property
     def creator(self) -> Creator:
         """The creator used to build the virtual environment (must be compatible with the interpreter)."""
-        return self._creator
+        pass
 
     @property
     def seeder(self) -> Seeder:
         """The mechanism used to provide the seed packages (pip, setuptools, wheel)."""
-        return self._seeder
+        pass
 
     @property
     def activators(self) -> list[Activator]:
         """Activators used to generate activations scripts."""
-        return self._activators
+        pass
 
     def run(self) -> None:
         self._create()

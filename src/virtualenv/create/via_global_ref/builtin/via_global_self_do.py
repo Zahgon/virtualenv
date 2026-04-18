@@ -80,7 +80,7 @@ class ViaGlobalRefVirtualenvBuiltin(ViaGlobalRefApi, VirtualenvBuiltin, ABC):
             yield ExePathRefToDest(host_exe, dest=cls.to_bin, targets=targets, must=must, when=when)
 
     def to_bin(self, src: Path) -> Path:
-        return self.bin_dir / src.name
+        pass
 
     @classmethod
     def _executables(cls, interpreter: PythonInfo) -> Generator[tuple[Path, list[str], str, str]]:
@@ -113,7 +113,7 @@ class ViaGlobalRefVirtualenvBuiltin(ViaGlobalRefApi, VirtualenvBuiltin, ABC):
 
     @property
     def include_dir(self) -> Path:
-        return self.dest / ("Include" if self.interpreter.os == "nt" else "include")
+        pass
 
     def install_venv_shared_libs(self, venv_creator: Venv) -> None:
         pass

@@ -30,7 +30,7 @@ class ReadOnlyAppData(AppDataDiskFolder):
         raise NotImplementedError
 
     def py_info(self, path: Path) -> _PyInfoStoreDiskReadOnly:
-        return _PyInfoStoreDiskReadOnly(self.py_info_at, path)
+        pass
 
     def embed_update_log(self, distribution: str, for_py_version: str) -> NoReturn:
         raise NotImplementedError

@@ -46,7 +46,7 @@ class CPython3Posix(CPythonPosix, CPython3):
 
     @classmethod
     def _to_lib(cls, creator: CPython3Posix, src: Path) -> Path:
-        return creator.dest / "lib" / src.name
+        pass
 
     @classmethod
     def _shared_libpython(cls, interpreter: PythonInfo) -> Path | None:

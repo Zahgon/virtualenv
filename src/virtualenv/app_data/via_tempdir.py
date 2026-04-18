@@ -26,8 +26,7 @@ class TempAppData(AppDataDiskFolder):
         """This is a temporary folder, is already empty to start with."""
 
     def close(self) -> None:
-        LOGGER.debug("remove temporary app data folder %s", self.lock.path)
-        safe_delete(self.lock.path)
+        pass
 
     def embed_update_log(self, distribution: str, for_py_version: str) -> NoReturn:
         raise NotImplementedError

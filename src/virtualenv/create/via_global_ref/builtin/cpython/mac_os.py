@@ -89,19 +89,7 @@ class CPython3macOsFramework(CPythonmacOsFramework, CPython3, CPythonPosix):
 
     @property
     def reload_code(self) -> str:
-        result = super().reload_code  # ty: ignore[unresolved-attribute]
-        return dedent(
-            f"""
-        # the bundled site.py always adds the global site package if we're on python framework build, escape this
-        import sys
-        before = sys._framework
-        try:
-            sys._framework = None
-            {result}
-        finally:
-            sys._framework = before
-        """,
-        )
+        pass
 
 
 def fix_mach_o(exe: str, current: str, new: str, max_size: int) -> None:
@@ -216,57 +204,7 @@ def _builtin_change_mach_o(maxint: int) -> Callable[[str, str, str], None]:  # n
 
     def mach_o_change(at_path: str, what: str, value: str) -> None:  # noqa: C901
         """Replace a given name (what) in any LC_LOAD_DYLIB command found in the given binary with a new name (value), provided it's shorter."""
-
-        def do_macho(file: FileView, bits: int, endian: str) -> None:
-            # Read Mach-O header (the magic number is assumed read by the caller)
-            _cpu_type, _cpu_sub_type, _file_type, n_commands, _size_of_commands, _flags = read_data(file, endian, 6)  # ty: ignore[not-iterable]
-            # 64-bits header has one more field.
-            if bits == 64:  # noqa: PLR2004
-                read_data(file, endian)
-            # The header is followed by n commands
-            for _ in range(n_commands):
-                where = file.tell()
-                # Read command header
-                cmd, cmd_size = read_data(file, endian, 2)  # ty: ignore[not-iterable]
-                if cmd == LC_LOAD_DYLIB:
-                    # The first data field in LC_LOAD_DYLIB commands is the offset of the name, starting from the
-                    # beginning of the  command.
-                    name_offset = read_data(file, endian)
-                    file.seek(where + name_offset, os.SEEK_SET)  # ty: ignore[unsupported-operator]
-                    # Read the NUL terminated string
-                    load = file.read(cmd_size - name_offset).decode()  # ty: ignore[unsupported-operator]
-                    load = load[: load.index("\0")]
-                    # If the string is what is being replaced, overwrite it.
-                    if load == what:
-                        file.seek(where + name_offset, os.SEEK_SET)  # ty: ignore[unsupported-operator]
-                        file.write(value.encode() + b"\0")
-                # Seek to the next command
-                file.seek(where + cmd_size, os.SEEK_SET)
-
-        def do_file(file: FileView | BufferedRandom, offset: int = 0, size: int = maxint) -> None:
-            file = FileView(file, offset, size)
-            # Read magic number
-            magic = read_data(file, BIG_ENDIAN)
-            if magic == FAT_MAGIC:
-                # Fat binaries contain nfat_arch Mach-O binaries
-                n_fat_arch = read_data(file, BIG_ENDIAN)
-                for _ in range(n_fat_arch):  # ty: ignore[invalid-argument-type]
-                    # Read arch header
-                    _cpu_type, _cpu_sub_type, offset, size, _align = read_data(file, BIG_ENDIAN, 5)  # ty: ignore[not-iterable]
-                    do_file(file, offset, size)
-            elif magic == MH_MAGIC:
-                do_macho(file, 32, BIG_ENDIAN)
-            elif magic == MH_CIGAM:
-                do_macho(file, 32, LITTLE_ENDIAN)
-            elif magic == MH_MAGIC_64:
-                do_macho(file, 64, BIG_ENDIAN)
-            elif magic == MH_CIGAM_64:
-                do_macho(file, 64, LITTLE_ENDIAN)
-
-        assert len(what) >= len(value)  # noqa: S101
-
-        with open(at_path, "r+b") as f:
-            do_file(f)
+        pass
 
     return mach_o_change
 

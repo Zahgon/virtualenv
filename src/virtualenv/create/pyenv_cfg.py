@@ -18,12 +18,11 @@ class PyEnvCfg:
 
     @classmethod
     def from_folder(cls, folder: Path) -> PyEnvCfg:
-        return cls.from_file(folder / "pyvenv.cfg")
+        pass
 
     @classmethod
     def from_file(cls, path: Path) -> PyEnvCfg:
-        content = cls._read_values(path) if path.exists() else OrderedDict()
-        return PyEnvCfg(content, path)
+        pass
 
     @staticmethod
     def _read_values(path: Path) -> OrderedDict[str, str]:

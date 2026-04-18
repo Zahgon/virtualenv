@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class CShellActivator(ViaTemplateActivator):
     @classmethod
     def supports(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.os != "nt"
+        pass
 
     def templates(self) -> Iterator[str]:
         yield "activate.csh"

@@ -165,7 +165,7 @@ class NewVersion:  # noqa: PLW1641
 
     @property
     def wheel(self) -> Wheel:
-        return Wheel(Path(self.filename))
+        pass
 
 
 class UpdateLog:
@@ -203,15 +203,10 @@ class UpdateLog:
 
     @property
     def needs_update(self) -> bool:
-        now = datetime.now(tz=timezone.utc)
-        if self.completed is None:  # never completed
-            return self._check_start(now)
-        if now - self.completed <= UPDATE_PERIOD:
-            return False
-        return self._check_start(now)
+        pass
 
     def _check_start(self, now: datetime) -> bool:
-        return self.started is None or now - self.started > UPDATE_ABORTED_DELAY
+        pass
 
 
 def trigger_update(  # noqa: PLR0913
@@ -415,43 +410,7 @@ def manual_upgrade(app_data: AppData, env: dict[str, str]) -> None:
 
 
 def _run_manual_upgrade(app_data: AppData, distribution: str, for_py_version: str, env: dict[str, str]) -> None:
-    start = datetime.now(tz=timezone.utc)
-    from .bundle import from_bundle  # noqa: PLC0415
-
-    current = from_bundle(
-        distribution=distribution,
-        version=None,
-        for_py_version=for_py_version,
-        search_dirs=[],
-        app_data=app_data,
-        do_periodic_update=False,
-        env=env,
-    )
-    LOGGER.warning(
-        "upgrade %s for python %s with current %s",
-        distribution,
-        for_py_version,
-        "" if current is None else current.name,
-    )
-    versions = do_update(
-        distribution=distribution,
-        for_py_version=for_py_version,
-        embed_filename=current.path,  # ty: ignore[invalid-argument-type, unresolved-attribute]
-        app_data=app_data,
-        search_dirs=[],
-        periodic=False,
-    )
-
-    args = [
-        distribution,
-        for_py_version,
-        datetime.now(tz=timezone.utc) - start,
-    ]
-    if versions:
-        args.append("\n".join(f"\t{v}" for v in versions))
-    ver_update = "new entries found:\n%s" if versions else "no new versions found"
-    msg = f"upgraded %s for python %s in %s {ver_update}"
-    LOGGER.warning(msg, *args)
+    pass
 
 
 __all__ = [

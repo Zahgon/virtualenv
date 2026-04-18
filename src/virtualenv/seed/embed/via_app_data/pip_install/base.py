@@ -130,19 +130,7 @@ class PipInstall(ABC):
 
     @property
     def _dist_info(self) -> Path | None:
-        if self._extracted is False:
-            return None  # pragma: no cover
-        if self.__dist_info is None:
-            files = []
-            for filename in self._image_dir.iterdir():
-                files.append(filename.name)
-                if filename.suffix == ".dist-info":
-                    self.__dist_info = filename
-                    break
-            else:
-                msg = f"no .dist-info at {self._image_dir}, has {', '.join(files)}"
-                raise RuntimeError(msg)  # pragma: no cover
-        return self.__dist_info
+        pass
 
     @abstractmethod
     def _fix_records(self, extra_record_data: set[Path]) -> None:
@@ -150,21 +138,7 @@ class PipInstall(ABC):
 
     @property
     def _console_scripts(self) -> dict[str, str] | None:
-        if self._extracted is False:
-            return None  # pragma: no cover
-        if self._console_entry_points is None:
-            self._console_entry_points = {}
-            entry_points = self._dist_info / "entry_points.txt"  # ty: ignore[unsupported-operator]
-            if entry_points.exists():
-                parser = ConfigParser()
-                with entry_points.open(encoding="utf-8") as file_handler:
-                    parser.read_file(file_handler)
-                if "console_scripts" in parser.sections():
-                    for name, value in parser.items("console_scripts"):
-                        match = re.match(r"(.*?)-?\d\.?\d*", name)
-                        our_name = match.groups(1)[0] if match else name
-                        self._console_entry_points[our_name] = value
-        return self._console_entry_points
+        pass
 
     def _create_console_entry_point(
         self, name: str, value: str, to_folder: Path, version_info: tuple[int, ...]
@@ -233,8 +207,7 @@ class ScriptMakerCustom(ScriptMaker):
     def _write_script(
         self, names: set[str], shebang: bytes, script_bytes: bytes, filenames: list[str], ext: str
     ) -> None:
-        names.add(f"{self._name}{self.version_info[0]}.{self.version_info[1]}")
-        super()._write_script(names, shebang, script_bytes, filenames, ext)
+        pass
 
 
 __all__ = [

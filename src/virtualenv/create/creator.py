@@ -148,52 +148,7 @@ class Creator(ABC):
     @classmethod
     def validate_dest(cls, raw_value: str) -> str:  # noqa: C901
         """No path separator in the path, valid chars and must be write-able."""
-
-        def non_write_able(dest: Path, value: Path) -> NoReturn:
-            common = Path(commonpath([str(value), str(dest)]))
-            msg = f"the destination {dest.relative_to(common)} is not write-able at {common}"
-            raise ArgumentTypeError(msg)
-
-        # the file system must be able to encode
-        # note in newer CPython this is always utf-8 https://www.python.org/dev/peps/pep-0529/
-        encoding = sys.getfilesystemencoding()
-        refused = OrderedDict()
-        kwargs = {"errors": "ignore"} if encoding != "mbcs" else {}
-        for char in str(raw_value):
-            try:
-                trip = char.encode(encoding, **kwargs).decode(encoding)
-                if trip == char:
-                    continue
-                raise ValueError(trip)  # noqa: TRY301
-            except ValueError:
-                refused[char] = None
-        if refused:
-            bad = "".join(refused.keys())
-            msg = f"the file system codec ({encoding}) cannot handle characters {bad!r} within {raw_value!r}"
-            raise ArgumentTypeError(msg)
-        if os.pathsep in raw_value:
-            msg = (
-                f"destination {raw_value!r} must not contain the path separator ({os.pathsep})"
-                f" as this would break the activation scripts"
-            )
-            raise ArgumentTypeError(msg)
-
-        value = Path(raw_value)
-        if value.exists() and value.is_file():
-            msg = f"the destination {value} already exists and is a file"
-            raise ArgumentTypeError(msg)
-        dest = Path(os.path.abspath(str(value))).resolve()  # on Windows absolute does not imply resolve so use both
-        value = dest
-        while dest:
-            if dest.exists():
-                if os.access(str(dest), os.W_OK):
-                    break
-                non_write_able(dest, value)
-            base, _ = dest.parent, dest.name
-            if base == dest:
-                non_write_able(dest, value)  # pragma: no cover
-            dest = base
-        return str(value)
+        pass
 
     def run(self) -> None:
         if self.dest.exists() and self.clear:

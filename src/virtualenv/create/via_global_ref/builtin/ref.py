@@ -60,34 +60,15 @@ class PathRef(ABC):
 
     @property
     def can_read(self) -> bool:
-        if self._can_read is None:
-            if self.src.is_file():
-                try:
-                    with self.src.open("rb"):
-                        self._can_read = True
-                except OSError:
-                    self._can_read = False
-            else:
-                self._can_read = os.access(str(self.src), os.R_OK)
-        return self._can_read
+        pass
 
     @property
     def can_copy(self) -> bool:
-        if self._can_copy is None:
-            if self.must == RefMust.SYMLINK:
-                self._can_copy = self.can_symlink
-            else:
-                self._can_copy = self.can_read
-        return self._can_copy
+        pass
 
     @property
     def can_symlink(self) -> bool:
-        if self._can_symlink is None:
-            if self.must == RefMust.COPY:
-                self._can_symlink = self.can_copy
-            else:
-                self._can_symlink = self.FS_SUPPORTS_SYMLINK and self.can_read
-        return self._can_symlink
+        pass
 
     @abstractmethod
     def run(self, creator: object, symlinks: bool) -> None:
@@ -110,21 +91,11 @@ class ExePathRef(PathRef, ABC):
 
     @property
     def can_symlink(self) -> bool:
-        if self.FS_SUPPORTS_SYMLINK:
-            return self.can_run
-        return False
+        pass
 
     @property
     def can_run(self) -> bool:
-        if self._can_run is None:
-            mode = self.src.stat().st_mode
-            for key in [S_IXUSR, S_IXGRP, S_IXOTH]:
-                if mode & key:
-                    self._can_run = True
-                break
-            else:
-                self._can_run = False
-        return self._can_run  # ty: ignore[invalid-return-type]
+        pass
 
 
 class PathRefToDest(PathRef):

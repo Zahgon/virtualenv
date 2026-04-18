@@ -65,19 +65,11 @@ class CreatorSelector(ComponentBuilder):
 
     def add_selector_arg_parse(self, name: str, choices: Sequence[str]) -> None:
         # prefer the built-in venv if present, otherwise fallback to first defined type
-        choices = sorted(choices, key=lambda a: 0 if a == "builtin" else 1)
-        default_value = self._get_default(choices)
-        self.parser.add_argument(
-            f"--{name}",
-            choices=choices,
-            default=default_value,
-            required=False,
-            help=f"create environment via{'' if self.builtin_key is None else f' (builtin = {self.builtin_key})'}",
-        )
+        pass
 
     @staticmethod
     def _get_default(choices: list[str]) -> str:
-        return next(iter(choices))
+        pass
 
     def populate_selected_argparse(self, selected: str, app_data: object) -> None:
         self.parser.description = f"options for {self.name} {selected}"

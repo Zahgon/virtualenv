@@ -47,7 +47,7 @@ class VirtualEnvOptions(Namespace):
         :returns: the source string (e.g. ``"cli"``, ``"env var"``, ``"default"``), or ``None`` if not tracked
 
         """
-        return self._sources.get(key)
+        pass
 
     @property
     def verbosity(self) -> int | None:
@@ -56,9 +56,7 @@ class VirtualEnvOptions(Namespace):
         :returns: the verbosity level, or ``None`` if neither ``--verbose`` nor ``--quiet`` has been parsed yet
 
         """
-        if not hasattr(self, "verbose") and not hasattr(self, "quiet"):
-            return None
-        return max(self.verbose - self.quiet, 0)
+        pass
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}({', '.join(f'{k}={v}' for k, v in vars(self).items() if not k.startswith('_'))})"
@@ -145,12 +143,7 @@ class HelpFormatter(ArgumentDefaultsHelpFormatter):
         super().__init__(prog, max_help_position=32, width=shutil.get_terminal_size().columns, **kwargs)
 
     def _get_help_string(self, action: Action) -> str | None:
-        text = super()._get_help_string(action)
-        if text is not None and hasattr(action, "default_source"):
-            default = " (default: %(default)s)"
-            if text.endswith(default):
-                text = f"{text[: -len(default)]} (default: %(default)s -> from %(default_source)s)"
-        return text
+        pass
 
 
 __all__ = [
