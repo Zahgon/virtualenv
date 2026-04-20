@@ -32,11 +32,7 @@ class CPython3(CPython, Python3Supports, abc.ABC):
 class CPython3Posix(CPythonPosix, CPython3):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return (
-            is_mac_os_framework(interpreter) is False
-            and is_macos_brew(interpreter) is False
-            and super().can_describe(interpreter)
-        )
+        pass
 
     @classmethod
     def sources(cls, interpreter: PythonInfo) -> Generator[PathRef]:  # ty: ignore[invalid-method-override]
@@ -93,9 +89,7 @@ class CPython3Windows(CPythonWindows, CPython3):
 
     @classmethod
     def setup_meta(cls, interpreter: PythonInfo) -> BuiltinViaGlobalRefMeta | None:  # ty: ignore[invalid-method-override]
-        if is_store_python(interpreter):  # store python is not supported here
-            return None
-        return super().setup_meta(interpreter)
+        pass
 
     @classmethod
     def sources(cls, interpreter: PythonInfo) -> Generator[PathRef]:  # ty: ignore[invalid-method-override]

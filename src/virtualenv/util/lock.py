@@ -159,8 +159,7 @@ class ReentrantFileLock(PathLockBase):
 
     @contextmanager
     def non_reentrant_lock_for_key(self, name: str) -> Iterator[None]:
-        with _CountedFileLock(str(self.path / f"{name}.lock")):
-            yield
+        pass
 
 
 class NoOpFileLock(PathLockBase):
@@ -178,7 +177,7 @@ class NoOpFileLock(PathLockBase):
 
     @contextmanager
     def non_reentrant_lock_for_key(self, name: str) -> Iterator[None]:  # noqa: ARG002
-        yield
+        pass
 
 
 __all__ = [

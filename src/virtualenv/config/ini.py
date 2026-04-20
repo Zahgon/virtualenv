@@ -55,8 +55,7 @@ class IniConfig:
             LOGGER.error("failed to read config file %s because %r", config_file, exception)
 
     def _load(self) -> None:
-        with self.config_file.open("rt", encoding="utf-8") as file_handler:
-            return self.config_parser.read_file(file_handler)
+        pass
 
     def get(self, key: str, as_type: TypeData) -> tuple[Any, str] | None:
         cache_key = key, as_type

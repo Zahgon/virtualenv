@@ -45,9 +45,7 @@ class ComponentBuilder(PluginLoader):
 
     @classmethod
     def options(cls, key: str) -> OrderedDict[str, type]:
-        if cls._OPTIONS is None:
-            cls._OPTIONS = cls.entry_points_for(key)
-        return cls._OPTIONS
+        pass
 
     def add_selector_arg_parse(self, name: str, choices: Sequence[str]) -> None:
         raise NotImplementedError

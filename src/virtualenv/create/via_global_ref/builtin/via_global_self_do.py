@@ -40,39 +40,15 @@ class ViaGlobalRefVirtualenvBuiltin(ViaGlobalRefApi, VirtualenvBuiltin, ABC):
     @classmethod
     def can_create(cls, interpreter: PythonInfo) -> BuiltinViaGlobalRefMeta | None:
         """By default, all built-in methods assume that if we can describe it we can create it."""
-        # first we must be able to describe it
-        if not cls.can_describe(interpreter):
-            return None
-        meta = cls.setup_meta(interpreter)
-        if meta is not None and meta:
-            cls._sources_can_be_applied(interpreter, meta)
-        return meta
+        pass
 
     @classmethod
     def _sources_can_be_applied(cls, interpreter: PythonInfo, meta: BuiltinViaGlobalRefMeta) -> None:
-        for src in cls.sources(interpreter):
-            if src.exists:
-                if meta.can_copy and not src.can_copy:
-                    meta.copy_error = f"cannot copy {src}"
-                if meta.can_symlink and not src.can_symlink:
-                    meta.symlink_error = f"cannot symlink {src}"
-            else:
-                msg = f"missing required file {src}"
-                if src.when == RefMust.NA:
-                    meta.error = msg
-                elif src.when == RefMust.COPY:
-                    meta.copy_error = msg
-                elif src.when == RefMust.SYMLINK:
-                    meta.symlink_error = msg
-            if not meta.can_copy and not meta.can_symlink:
-                meta.error = f"neither copy or symlink supported, copy: {meta.copy_error} symlink: {meta.symlink_error}"
-            if meta.error:
-                break
-            meta.sources.append(src)
+        pass
 
     @classmethod
     def setup_meta(cls, interpreter: PythonInfo) -> BuiltinViaGlobalRefMeta:  # noqa: ARG003
-        return BuiltinViaGlobalRefMeta()
+        pass
 
     @classmethod
     def sources(cls, interpreter: PythonInfo) -> Generator[ExePathRefToDest]:

@@ -261,12 +261,7 @@ def do_update(  # noqa: PLR0913
     search_dirs: list[str] | list[Path],
     periodic: bool,
 ) -> list[NewVersion] | None:
-    versions = None
-    try:
-        versions = _run_do_update(app_data, distribution, embed_filename, for_py_version, periodic, search_dirs)
-    finally:
-        LOGGER.debug("done %s %s with %s", distribution, for_py_version, versions)
-    return versions
+    pass
 
 
 def _run_do_update(  # noqa: C901, PLR0913
@@ -277,82 +272,11 @@ def _run_do_update(  # noqa: C901, PLR0913
     periodic: bool,
     search_dirs: list[str] | list[Path],
 ) -> list[NewVersion]:
-    from virtualenv.seed.wheels import acquire  # noqa: PLC0415
-
-    wheel_filename = None if embed_filename is None else Path(embed_filename)
-    embed_version = None if wheel_filename is None else Wheel(wheel_filename).version_tuple
-    app_data = AppDataDiskFolder(app_data) if isinstance(app_data, str) else app_data
-    search_dirs = [Path(p) if isinstance(p, str) else p for p in search_dirs]
-    wheelhouse = app_data.house
-    embed_update_log = app_data.embed_update_log(distribution, for_py_version)
-    u_log = UpdateLog.from_dict(embed_update_log.read())
-    now = datetime.now(tz=timezone.utc)
-
-    update_versions, other_versions = [], []
-    for version in u_log.versions:
-        if version.source in {"periodic", "manual"}:
-            update_versions.append(version)
-        else:
-            other_versions.append(version)
-
-    if periodic:
-        source = "periodic"
-    else:
-        source = "manual"
-        # mark the most recent one as source "manual"
-        if update_versions:
-            update_versions[0].source = source
-
-    if wheel_filename is not None:
-        dest = wheelhouse / wheel_filename.name
-        if not dest.exists():
-            copy2(str(wheel_filename), str(wheelhouse))
-    last, last_version, versions, filenames = None, None, [], set()
-    while last is None or not last.use(now, ignore_grace_period_ci=True):
-        download_time = datetime.now(tz=timezone.utc)
-        dest = acquire.download_wheel(
-            distribution=distribution,
-            version_spec=None if last_version is None else f"<{last_version}",
-            for_py_version=for_py_version,
-            search_dirs=search_dirs,
-            app_data=app_data,
-            to_folder=wheelhouse,
-            env=os.environ,  # ty: ignore[invalid-argument-type]
-        )
-        if dest is None or (update_versions and update_versions[0].filename == dest.name):
-            break
-        release_date = release_date_for_wheel_path(dest.path)
-        last = NewVersion(filename=dest.path.name, release_date=release_date, found_date=download_time, source=source)
-        LOGGER.info("detected %s in %s", last, datetime.now(tz=timezone.utc) - download_time)
-        versions.append(last)
-        filenames.add(last.filename)
-        last_wheel = last.wheel
-        last_version = last_wheel.version
-        if embed_version is not None and embed_version >= last_wheel.version_tuple:
-            break  # stop download if we reach the embed version
-    u_log.periodic = periodic
-    if not u_log.periodic:
-        u_log.started = now
-    # update other_versions by removing version we just found
-    other_versions = [version for version in other_versions if version.filename not in filenames]
-    u_log.versions = versions + update_versions + other_versions
-    u_log.completed = datetime.now(tz=timezone.utc)
-    embed_update_log.write(u_log.to_dict())
-    return versions
+    pass
 
 
 def release_date_for_wheel_path(dest: Path) -> datetime | None:
-    wheel = Wheel(dest)
-    # the most accurate is to ask PyPi - e.g. https://pypi.org/pypi/pip/json,
-    # see https://warehouse.pypa.io/api-reference/json/ for more details
-    content = _pypi_get_distribution_info_cached(wheel.distribution)
-    if content is not None:
-        try:
-            upload_time = content["releases"][wheel.version][0]["upload_time"]  # ty: ignore[not-subscriptable]
-            return datetime.strptime(upload_time, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
-        except Exception as exception:  # noqa: BLE001
-            LOGGER.error("could not load release date %s because %r", content, exception)  # noqa: TRY400
-    return None
+    pass
 
 
 #: Opt-in escape hatch to restore the pre-2026 behavior of falling back to an unverified HTTPS context when the
@@ -362,37 +286,18 @@ _INSECURE_FALLBACK_ENV = "VIRTUALENV_PERIODIC_UPDATE_INSECURE"
 
 
 def _request_context() -> Generator[ssl.SSLContext | None, None, None]:
-    yield None
-    if os.environ.get(_INSECURE_FALLBACK_ENV):
-        LOGGER.warning(
-            "falling back to unverified HTTPS for PyPI metadata because %s is set",
-            _INSECURE_FALLBACK_ENV,
-        )
-        yield ssl._create_unverified_context()  # noqa: S323, SLF001
+    pass
 
 
 _PYPI_CACHE = {}
 
 
 def _pypi_get_distribution_info_cached(distribution: str) -> dict[str, object] | None:
-    if distribution not in _PYPI_CACHE:
-        _PYPI_CACHE[distribution] = _pypi_get_distribution_info(distribution)
-    return _PYPI_CACHE[distribution]
+    pass
 
 
 def _pypi_get_distribution_info(distribution: str) -> dict[str, object] | None:
-    content, url = None, f"https://pypi.org/pypi/{distribution}/json"
-    try:
-        for context in _request_context():
-            try:
-                with urlopen(url, context=context) as file_handler:
-                    content = json.load(file_handler)
-                break
-            except URLError as exception:
-                LOGGER.error("failed to access %s because %r", url, exception)  # noqa: TRY400
-    except Exception as exception:  # noqa: BLE001
-        LOGGER.error("failed to access %s because %r", url, exception)  # noqa: TRY400
-    return content
+    pass
 
 
 def manual_upgrade(app_data: AppData, env: dict[str, str]) -> None:

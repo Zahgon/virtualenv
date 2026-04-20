@@ -64,7 +64,7 @@ class Describe:
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:  # noqa: ARG003
         """Knows means it knows how the output will look."""
-        return True
+        pass
 
     @property
     def env_name(self) -> str:
@@ -90,13 +90,13 @@ class Python3Supports(Describe, ABC):
 class PosixSupports(Describe, ABC):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.os == "posix" and super().can_describe(interpreter)
+        pass
 
 
 class WindowsSupports(Describe, ABC):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.os == "nt" and super().can_describe(interpreter)
+        pass
 
 
 __all__ = [

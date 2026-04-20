@@ -31,37 +31,7 @@ class CreatorSelector(ComponentBuilder):
 
     @classmethod
     def for_interpreter(cls, interpreter: PythonInfo) -> CreatorInfo:
-        key_to_class, key_to_meta, builtin_key, describe = OrderedDict(), {}, None, None
-        errors = defaultdict(list)
-        for key, creator_class in cls.options("virtualenv.create").items():
-            if key == "builtin":
-                msg = "builtin creator is a reserved name"
-                raise RuntimeError(msg)
-            meta = creator_class.can_create(interpreter)  # ty: ignore[unresolved-attribute]
-            if meta:
-                if meta.error:
-                    errors[meta.error].append(creator_class)
-                else:
-                    if "builtin" not in key_to_class and issubclass(creator_class, VirtualenvBuiltin):
-                        builtin_key = key
-                        key_to_class["builtin"] = creator_class
-                        key_to_meta["builtin"] = meta
-                    key_to_class[key] = creator_class
-                    key_to_meta[key] = meta
-            if describe is None and issubclass(creator_class, Describe) and creator_class.can_describe(interpreter):
-                describe = creator_class
-        if not key_to_meta:
-            if errors:
-                rows = [f"{k} for creators {', '.join(i.__name__ for i in v)}" for k, v in errors.items()]
-                raise RuntimeError("\n".join(rows))
-            msg = f"No virtualenv implementation for {interpreter}"
-            raise RuntimeError(msg)
-        return CreatorInfo(
-            key_to_class=key_to_class,
-            key_to_meta=key_to_meta,
-            describe=describe,
-            builtin_key=builtin_key or "",
-        )
+        pass
 
     def add_selector_arg_parse(self, name: str, choices: Sequence[str]) -> None:
         # prefer the built-in venv if present, otherwise fallback to first defined type

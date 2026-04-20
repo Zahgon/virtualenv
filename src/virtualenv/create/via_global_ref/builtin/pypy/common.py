@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 class PyPy(ViaGlobalRefVirtualenvBuiltin, abc.ABC):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.implementation == "PyPy" and super().can_describe(interpreter)
+        pass
 
     @classmethod
     def _executables(cls, interpreter: PythonInfo) -> Generator[tuple[Path, list[str], str, str]]:

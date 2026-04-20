@@ -86,11 +86,7 @@ class Creator(ABC):
         return f"{self.__class__.__name__}({', '.join(f'{k}={v}' for k, v in self._args())})"
 
     def _args(self) -> list[tuple[str, Any]]:
-        return [
-            ("dest", str(self.dest)),
-            ("clear", self.clear),
-            ("no_vcs_ignore", self.no_vcs_ignore),
-        ]
+        pass
 
     @classmethod
     def can_create(cls, interpreter: PythonInfo) -> CreatorMeta | bool | None:  # noqa: ARG003
@@ -102,7 +98,7 @@ class Creator(ABC):
             :meth:`add_parser_arguments`
 
         """
-        return True
+        pass
 
     @classmethod
     def add_parser_arguments(

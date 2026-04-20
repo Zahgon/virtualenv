@@ -56,18 +56,7 @@ class ViaGlobalRefApi(Creator, ABC):
     def _should_symlink(options: VirtualEnvOptions) -> bool:
         # Priority of where the option is set to follow the order: CLI, env var, file, hardcoded.
         # If both set at same level prefers copy over symlink.
-        copies, symlinks = getattr(options, "copies", False), getattr(options, "symlinks", False)
-        copy_src, sym_src = options.get_source("copies"), options.get_source("symlinks")
-        for level in ["cli", "env var", "file", "default"]:
-            s_opt = symlinks if sym_src == level else None
-            c_opt = copies if copy_src == level else None
-            if s_opt is True and c_opt is True:
-                return False
-            if s_opt is True:
-                return True
-            if c_opt is True:
-                return False
-        return False  # fallback to copy
+        pass
 
     @classmethod
     def add_parser_arguments(

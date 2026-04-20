@@ -101,7 +101,7 @@ class AppDataDiskFolder(AppData):
         pass
 
     def wheel_image(self, for_py_version: str, name: str) -> Path:
-        return self.lock.path / "wheel" / for_py_version / "image" / "1" / name
+        pass
 
 
 class JSONStoreDisk(ContentStore, ABC):

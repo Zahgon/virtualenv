@@ -37,16 +37,7 @@ class Venv(ViaGlobalRefApi):
 
     @classmethod
     def can_create(cls, interpreter: PythonInfo) -> ViaGlobalRefMeta | None:
-        if interpreter.has_venv:
-            if CPython3macOsBrew.can_describe(interpreter):
-                return CPython3macOsBrew.setup_meta(interpreter)
-            meta = ViaGlobalRefMeta()
-            if interpreter.platform == "win32":
-                meta = handle_store_python(meta, interpreter)
-            if is_mac_os_framework(interpreter):
-                meta.copy_error = "macOS framework builds do not support copy-based virtual environments"
-            return meta
-        return None
+        pass
 
     def create(self) -> None:
         if self.can_be_inline:

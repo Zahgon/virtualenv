@@ -35,7 +35,7 @@ LOGGER = logging.getLogger(__name__)
 class CPythonmacOsFramework(CPython, ABC):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return is_mac_os_framework(interpreter) and super().can_describe(interpreter)
+        pass
 
     def create(self) -> None:
         super().create()
@@ -212,13 +212,11 @@ def _builtin_change_mach_o(maxint: int) -> Callable[[str, str, str], None]:  # n
 class CPython3macOsBrew(CPython3, CPythonPosix):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return is_macos_brew(interpreter) and super().can_describe(interpreter)
+        pass
 
     @classmethod
     def setup_meta(cls, interpreter: PythonInfo) -> BuiltinViaGlobalRefMeta:  # noqa: ARG003
-        meta = BuiltinViaGlobalRefMeta()
-        meta.copy_error = "Brew disables copy creation: https://github.com/Homebrew/homebrew-core/issues/138159"
-        return meta
+        pass
 
 
 __all__ = [

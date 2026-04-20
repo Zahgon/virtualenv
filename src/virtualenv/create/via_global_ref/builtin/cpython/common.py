@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 class CPython(ViaGlobalRefVirtualenvBuiltin, ABC):
     @classmethod
     def can_describe(cls, interpreter: PythonInfo) -> bool:
-        return interpreter.implementation == "CPython" and super().can_describe(interpreter)
+        pass
 
     @classmethod
     def exe_stem(cls) -> str:
